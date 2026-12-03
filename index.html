@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d17">
+<title>Shaheen AI Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0d17;--card:#171a29;--card2:#101321;--line:#30364e;--text:#f6f5ff;--muted:#a5aac0;--purple:#987cff;--cyan:#69dbe5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#30245b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:35px}
+header{position:sticky;top:0;z-index:5;background:#0c0d17ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:19px;font-weight:850;letter-spacing:.2px}.brand b{color:var(--purple)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:760px;margin:auto;padding:22px 14px}.hero{padding:16px 3px 22px}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:1.7px;font-size:11px}.hero h1{font-size:34px;line-height:1.08;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:540px}
+.panel{background:linear-gradient(150deg,#191d2d,#121522);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 35px #0003}.panel h2{font-size:16px;margin:0 0 13px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+textarea,input,select{width:100%;background:#0c1020;color:var(--text);border:1px solid #39415b;border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:105px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--purple)}
+.small{font-size:12px;color:var(--muted);margin-top:6px}.drop{border:1px dashed #60698d;border-radius:14px;padding:18px 12px;text-align:center;background:#101426}.drop input{display:none}.drop strong{display:block;margin:5px 0}.files{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.file{background:#292d45;border-radius:8px;padding:5px 8px;font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rangehead{display:flex;justify-content:space-between;font-size:13px}.rangehead output{color:var(--cyan);font-weight:800}input[type=range]{padding:0;accent-color:var(--purple)}
+button{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(100deg,#7664f2,#a06ef6);color:white;font-size:14px;font-weight:800;width:100%;cursor:pointer}button.secondary{background:#272d43;border:1px solid #424a66}button:disabled{opacity:.55}
+.scene{padding:12px;background:#101423;border:1px solid #343b55;border-radius:12px;margin:9px 0}.scenehead{display:flex;justify-content:space-between;font-size:12px;color:#c8c5ff;font-weight:800}.scene textarea{min-height:65px;margin-top:8px;font-size:13px}
+.preview{aspect-ratio:16/9;border-radius:13px;border:1px solid var(--line);background:#0d1120;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);text-align:center;padding:12px}.preview img,.preview video{width:100%;height:100%;object-fit:contain}
+.status{font-size:13px;padding:12px;background:#0c1020;border:1px solid #30364e;border-radius:11px;color:var(--muted);margin-top:12px}.warning{border-color:#6a5632;color:#f0d49a}.tag{font-size:10px;border:1px solid #514778;border-radius:99px;padding:5px 8px;color:#d7ceff}.foot{color:var(--muted);font-size:11px;text-align:center;padding:20px 10px}
+@media(min-width:650px){main{padding-top:30px}.hero h1{font-size:43px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">SHAHEEN <b>AI STUDIO</b></div><div class="subbrand">YOUR PERSONAL VIDEO WORKSPACE</div></div><span class="tag">60 SEC MAX</span></header>
+<main>
+<section class="hero"><div class="eyebrow">CREATE • COMBINE • SHARE</div><h1>Your ideas,<br>turned into video.</h1><p>Plan multiple scenes, add your own reference photos or clips, and prepare a video project up to 60 seconds long.</p></section>
+<section class="panel">
+<h2>✦ 1. Describe your video</h2>
+<div class="field"><label for="prompt">What should happen in your video?</label><textarea id="prompt" placeholder="Example: A young explorer walks through a glowing forest at night. Cinematic camera movement, magical atmosphere, realistic details..."></textarea><div class="small">Describe the subject, action, location, mood and camera movement.</div></div>
+<div class="field"><label>Reference photos or videos</label><label class="drop" for="refs"><div style="font-size:27px">＋</div><strong>Tap to add photos or videos</strong><span class="small">JPG, PNG, WEBP, MP4, MOV or WEBM. Up to 6 files.</span><input id="refs" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple></label><div class="files" id="files"></div></div>
+</section>
+<section class="panel">
+<h2>◈ 2. Video settings</h2>
+<div class="field"><div class="rangehead"><label for="duration">Total video duration</label><output id="durationOut">30 seconds</output></div><input id="duration" type="range" min="5" max="60" step="5" value="30"></div>
+<div class="grid">
+<div class="field"><label for="ratio">Video shape</label><select id="ratio"><option value="9:16">Portrait (Reels / Shorts)</option><option value="16:9">Landscape (YouTube)</option><option value="1:1">Square</option></select></div>
+<div class="field"><label for="style">Visual style</label><select id="style"><option>Cinematic realistic</option><option>Anime</option><option>3D animation</option><option>Documentary</option><option>Fantasy</option><option>Product video</option></select></div>
+</div>
+<div class="field"><label for="scenes">Number of scenes</label><select id="scenes"><option value="2">2 scenes</option><option value="3" selected>3 scenes</option><option value="4">4 scenes</option><option value="5">5 scenes</option><option value="6">6 scenes</option></select><div class="small">The total duration is divided between your scenes.</div></div>
+<button class="secondary" id="makeScenes">Create my scene plan</button>
+<div id="sceneList"></div>
+</section>
+<section class="panel">
+<h2>▶ 3. Preview & create</h2>
+<div class="preview" id="preview">Your selected reference media will appear here.</div>
+<div class="status warning" id="status">Important: your studio is ready, but live AI video rendering still needs a connected generation service. This page will not pretend a video was generated.</div>
+<div style="margin-top:12px"><button id="prepare">Prepare my video project</button></div>
+<div class="small">This prepares a scene-by-scene project brief. It does not render an MP4 until an AI video service is connected.</div>
+</section>
+<div class="foot">Made for Shaheen · Use only media you own or have permission to use.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s), refs=$('#refs'), preview=$('#preview'), status=$('#status');
+let chosen=[];
+$('#duration').addEventListener('input',()=>$('#durationOut').textContent=$('#duration').value+' seconds');
+refs.addEventListener('change',()=>{
+ chosen=Array.from(refs.files).slice(0,6);$('#files').innerHTML='';
+ chosen.forEach(f=>{let e=document.createElement('span');e.className='file';e.textContent=f.name;$('#files').append(e)});
+ if(chosen.length){let f=chosen[0],u=URL.createObjectURL(f);preview.innerHTML='';
+  if(f.type.startsWith('image/')){let i=document.createElement('img');i.src=u;preview.append(i)}
+  else{let v=document.createElement('video');v.src=u;v.controls=true;v.muted=true;preview.append(v)}
+ }else preview.textContent='Your selected reference media will appear here.';
+});
+function buildScenes(){
+ const n=Number($('#scenes').value), total=Number($('#duration').value), base=Math.floor(total/n), rem=total%n;
+ const p=$('#prompt').value.trim()||'Describe the scene based on the main video idea.';
+ $('#sceneList').innerHTML='';
+ for(let i=0;i<n;i++){
+  const sec=base+(i<rem?1:0), box=document.createElement('div');box.className='scene';
+  const head=document.createElement('div');head.className='scenehead';head.textContent=`SCENE ${i+1} · ${sec} SECONDS`;
+  const ta=document.createElement('textarea');ta.value=i===0?p:(i===n-1?`Ending shot: conclude the story with a memorable final image. Overall style: ${$('#style').value}.`:`Continue the action naturally from the previous scene. Overall style: ${$('#style').value}.`);
+  ta.setAttribute('aria-label',`Scene ${i+1} prompt`);box.append(head,ta);$('#sceneList').append(box);
+ }
+}
+$('#makeScenes').addEventListener('click',buildScenes);
+$('#prepare').addEventListener('click',()=>{
+ if(!$('#prompt').value.trim()){status.className='status warning';status.textContent='Please describe your video first.';return}
+ if(!$('#sceneList').children.length)buildScenes();
+ const data={title:'Shaheen video project',prompt:$('#prompt').value,duration:Number($('#duration').value),ratio:$('#ratio').value,style:$('#style').value,references:chosen.map(f=>f.name),scenes:Array.from($('#sceneList').querySelectorAll('textarea')).map((x,i)=>({scene:i+1,prompt:x.value}))};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shaheen-video-project.json';a.click();URL.revokeObjectURL(url);
+ status.className='status';status.textContent='Your scene-by-scene project brief has been saved. Real AI video rendering is not connected yet, so no finished MP4 has been created.';
+});
+buildScenes();
+</script>
+</body></html>
